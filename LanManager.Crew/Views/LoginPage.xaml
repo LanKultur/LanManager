@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LanManager.Crew.Views.LoginPage"
+             Title="LoginPage">
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Image
+                Source="logo_lankultur.png"
+                HeightRequest="260"
+                Aspect="AspectFit"
+                SemanticProperties.Description="Logo" />
+
+            <Label
+                Text="Vakt"
+                x:Name="adminTxt"
+                Opacity="0"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1"
+                />
+
+            <Label
+                Text="Logg inn"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Entry
+                x:Name="UserName"
+                Placeholder="Brukernavn"/>
+
+            <Entry
+                x:Name="Password"
+                IsPassword="True"
+                Placeholder="Passord"/>
+            
+            <Button
+                Text="Logg inn"
+                x:Name="LoginButton"
+                Clicked="OnLoginClicked"
+                BackgroundColor="#55008B"
+                />
+
+            <Label
+                x:Name="ErrorLabel"
+                TextColor="Red"
+                IsVisible="False"
+                FontSize="14"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -10,7 +10,22 @@
 
   <ItemGroup>
     <ProjectReference Include="..\LanManager.ApiService\LanManager.ApiService.csproj" />
+    <ProjectReference Include="..\LanManager.Crew\LanManager.Crew.csproj">
+      <SetTargetFramework>TargetFramework=net10.0</SetTargetFramework>
+    </ProjectReference>
     <ProjectReference Include="..\LanManager.Web\LanManager.Web.csproj" />
   </ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Aspire.Hosting.Azure.SignalR" Version="13.2.1" />
+		<PackageReference Include="Aspire.Hosting.Maui" Version="13.2.0-preview.1.26170.3" />
+		<PackageReference Include="Aspire.Hosting.SqlServer" Version="13.2.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.5" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.5">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.5" />
+	</ItemGroup>
 
 </Project>
