@@ -10,7 +10,7 @@ public class TableDto
     public int Number { get; init; }
 
     public TableRowDto? TableRow { get; init; }
-    public IdentityUserLimitedDto? User { get; init; }
+    public ApplicationUserLimitedDto? User { get; init; }
 }
 
 public static class TableDtoExtensions

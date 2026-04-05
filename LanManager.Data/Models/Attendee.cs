@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using LanManager.Data.Models.Identity;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LanManager.Data.Models;
@@ -19,7 +19,7 @@ public class Attendee
     #endregion
 
     #region Foreign Key navigations
-    public virtual IdentityUser? User { get; set; }
+    public virtual ApplicationUser? User { get; set; }
     public virtual Table? Table { get; set; }
     public virtual Event? Event { get; set; }
     #endregion

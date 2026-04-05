@@ -2,9 +2,11 @@ using LanManager.ApiService.Configuration;
 using LanManager.ApiService.Hubs;
 using LanManager.ApiService.Services;
 using LanManager.Data;
+using LanManager.Data.Models.Identity;
 using LanManager.Data.Roles;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
@@ -15,6 +17,12 @@ var builder = WebApplication.CreateBuilder(args);
 //Add SignalR
 builder.Services.AddSignalR();
 
+builder.Services.AddResponseCompression(opts =>
+{
+    opts.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(
+        ["application/octet-stream"]);
+});
+
 
 //Add sql
 var connectionString = builder.Configuration.GetConnectionString("DbConnection");
@@ -24,12 +32,15 @@ builder.AddSqlServerDbContext<LanManagerContext>("sql", config =>
     config.ConnectionString = connectionString;
 });
 
+
+builder.Services.AddTransient<IJwtService, JwtService>();
+
 //Add Identity
-builder.Services.AddIdentityCore<IdentityUser>()
+builder.Services.AddIdentityCore<ApplicationUser>()
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<LanManagerContext>()
     .AddDefaultTokenProviders()
-    .AddSignInManager<SignInManager<IdentityUser>>();
+    .AddSignInManager<SignInManager<ApplicationUser>>();
 
 builder.Services.Configure<IdentityOptions>(options =>
 {
@@ -76,7 +87,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 builder.Services.AddAuthorization();
 
-builder.Services.AddTransient<IJwtService, JwtService>();
 
 // Add service defaults & Aspire client integrations.
 builder.AddServiceDefaults();
@@ -117,6 +127,7 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
+app.UseResponseCompression();
 
 app.MapHub<AttendeeGuardHub>("/attendee-guard");
 app.MapControllers();

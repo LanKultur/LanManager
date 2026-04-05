@@ -1,10 +1,15 @@
-﻿namespace LanManager.Client
+﻿using LanManager.Client.Views;
+
+namespace LanManager.Client;
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        Routing.RegisterRoute("LoginPage", typeof(LoginPage));
+        Routing.RegisterRoute("MainPage", typeof(MainPage));
+        Routing.RegisterRoute("EventPage", typeof(EventPage));
+        Routing.RegisterRoute("AttendeePage", typeof(AttendeePage));
     }
 }

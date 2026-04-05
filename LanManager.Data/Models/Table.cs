@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using LanManager.Data.Models.Identity;
 
 namespace LanManager.Data.Models;
 public class Table
@@ -7,5 +7,5 @@ public class Table
     public int Number { get; init; }
 
     public virtual required TableRow TableRow { get; init; }
-    public virtual IdentityUser? User { get; init; }
+    public virtual ApplicationUser? User { get; init; }
 }

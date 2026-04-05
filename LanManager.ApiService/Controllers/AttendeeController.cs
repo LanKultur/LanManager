@@ -1,6 +1,8 @@
 ﻿using LanManager.Data;
 using LanManager.Data.DTOs.Attendees;
+using LanManager.Data.Extensions;
 using LanManager.Data.Models;
+using LanManager.Data.Roles;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,12 +17,15 @@ public class AttendeeController(LanManagerContext dbContext) : ControllerBase
     private readonly LanManagerContext _dbContext = dbContext;
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<AttendeeDto>>> GetAll(CancellationToken cancellationToken = default)
+    public async Task<ActionResult<IEnumerable<AttendeeDto>>> GetAll(string? eventId = null, CancellationToken cancellationToken = default)
     {
+        if (eventId == null || !Guid.TryParse(eventId, out Guid eventGuid)) return BadRequest();
+
         AttendeeDto[] attendees = await _dbContext.Attendees
-            .Where(x => x.UserId == User.UserId())
-            .SelectDtos().ToArrayAsync();
-        return new OkObjectResult(attendees);
+            .WhereIf(!User.IsInRole(Roles.Admin), x => x.UserId == User.UserId())
+            .Where(x => x.Event != null && x.Event.Id == eventGuid)
+            .SelectDtos().ToArrayAsync(cancellationToken);
+        return Ok(attendees);
     }
 
     [HttpGet("{id}")]
@@ -30,17 +35,27 @@ public class AttendeeController(LanManagerContext dbContext) : ControllerBase
         AttendeeDto? attendee = await _dbContext.Attendees
             .Where(x => x.UserId == User.UserId() && x.Id == guid)
             .SelectDtos().FirstOrDefaultAsync(cancellationToken);
-        return attendee != null ? new OkObjectResult(attendee) : NotFound();
+        return attendee != null ? Ok(attendee) : NotFound();
     }
 
     [HttpPost]
-    public async Task<ActionResult<Guid?>> PostNewContestant([FromBody] CreateAttendeeDto dto)
+    public async Task<ActionResult<Guid?>> PostNewContestant([FromBody] CreateAttendeeDto dto, CancellationToken cancellationToken = default)
     {
-        if (!ModelState.IsValid) return BadRequest(ModelState);
-        
-        Attendee attendee = new() { Description = dto.Description, Name = dto.Name, IsRegistered = false, UserId = User.UserId() };
-        _dbContext.Add(attendee);
-        await _dbContext.SaveChangesAsync();
-        return new CreatedResult("", attendee.Id);
+        if (!Guid.TryParse(dto.EventId, out Guid eventId)) return BadRequest();
+
+        Event? lanEvent = await _dbContext.Events.FirstOrDefaultAsync(x => x.Id == eventId, cancellationToken);
+        if (lanEvent == null) return NotFound("Event not found");
+
+        Attendee attendee = new()
+        {
+            Name = dto.Name,
+            Event = lanEvent,
+            IsRegistered = false,
+            UserId = User.UserId(),
+            Description = dto.Description
+        };
+        await _dbContext.AddAsync(attendee, cancellationToken);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+        return Created("", attendee.Id);
     }
 }

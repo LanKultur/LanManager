@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="LanManager.CrewApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:LanManager.CrewApp.Views"
+    Title="LanManager.CrewApp">
+
+    <ShellContent 
+        Title="Login"
+        Route="LoginPage"
+        ContentTemplate="{DataTemplate local:LoginPage}" />
+    <ShellContent
+        Title="Register"
+        Route="ScanAttendee"
+        ContentTemplate="{DataTemplate local:ScanAttendee}" />
+    <ShellContent
+        Title="Deltaker"
+        Route="LastScannedAttendee"
+        ContentTemplate="{DataTemplate local:LastScannedAttendee}" />
+    <ShellContent
+        Title="Home"
+        Route="MainPage"
+        ContentTemplate="{DataTemplate local:MainPage}" />
+
+</Shell>

@@ -9,18 +9,21 @@ namespace LanManager.ApiService.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Roles = Roles.Event)]
 public class EventController(LanManagerContext dbContext) : ControllerBase
 {
     private readonly LanManagerContext _dbContext = dbContext;
 
     [HttpGet]
+    [Authorize]
     public async Task<ActionResult<IEnumerable<EventDto>>> GetAll(CancellationToken cancellationToken = default)
     {
-        return Ok(_dbContext.Events.SelectDtos().ToListAsync(cancellationToken));
+        var events = await _dbContext.Events.SelectDtos().ToListAsync(cancellationToken);
+        
+        return Ok(events);
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.Event)]
     public async Task<ActionResult> Post([FromBody] CreateEventDto dto, CancellationToken cancellationToken = default)
     {
         var lanEvent = dto.SelectFromDto();

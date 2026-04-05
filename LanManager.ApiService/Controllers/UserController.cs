@@ -1,4 +1,5 @@
 ﻿using LanManager.Data.DTOs.Identity;
+using LanManager.Data.Models.Identity;
 using LanManager.Data.Roles;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -6,19 +7,21 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace LanManager.ApiService.Controllers;
 
+[ApiController]
 [Route("api/[controller]")]
-public class UserController(UserManager<IdentityUser> userManager, ILogger<UserController> logger) : ControllerBase
+public class UserController(UserManager<ApplicationUser> userManager, ILogger<UserController> logger) : ControllerBase
 {
     private ILogger<UserController> _logger = logger;
-    private UserManager<IdentityUser> _userManager = userManager;
+    private UserManager<ApplicationUser> _userManager = userManager;
 
     [HttpPost]
-    public async Task<ActionResult> PostCreateUserAsync([FromBody] IdentityUserDto dto)
+    public async Task<ActionResult> PostCreateUserAsync([FromBody] ApplicationUserDto dto)
     {
-        IdentityUser identityUser = new()
+        ApplicationUser identityUser = new()
         {
             Email = dto.Email,
-            UserName = dto.Name,
+            UserName = dto.Email,
+            Name = dto.Name,
         };
 
         if (string.IsNullOrEmpty(dto.Password))
@@ -37,7 +40,7 @@ public class UserController(UserManager<IdentityUser> userManager, ILogger<UserC
 
     [Authorize(Roles = Roles.Admin)]
     [HttpPut("add-to-role/{role}")]
-    public async Task<ActionResult> PutAddToRole(string role, [FromBody] IdentityUserLimitedDto dto)
+    public async Task<ActionResult> PutAddToRole(string role, [FromBody] ApplicationUserLimitedDto dto)
     {
         if (dto?.Id == null) return BadRequest();
 

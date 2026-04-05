@@ -14,7 +14,7 @@ public class AuthClient
         _httpClient = httpClient;
     }
 
-    public async Task<IdentityUserDto?> LogInAsync(LoginDto? login, CancellationToken cancellationToken = default)
+    public async Task<ApplicationUserDto?> LogInAsync(LoginDto? login, CancellationToken cancellationToken = default)
     {
         if (login == null)
         {
@@ -25,6 +25,6 @@ public class AuthClient
         }
         var response = await _httpClient.PostAsJsonAsync("/Identity/Account/Login", login, cancellationToken);
         var content = await response.Content.ReadAsStringAsync();
-        return response.IsSuccessStatusCode ? JsonSerializer.Deserialize<IdentityUserDto>(await response.Content.ReadAsStringAsync(cancellationToken)) : null;
+        return response.IsSuccessStatusCode ? JsonSerializer.Deserialize<ApplicationUserDto>(await response.Content.ReadAsStringAsync(cancellationToken)) : null;
     }
 }

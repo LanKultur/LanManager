@@ -12,50 +12,9 @@
             Spacing="25">
 
             <Button
-                Text="Fetch"
-                Clicked="OnFetchContestantsClicked"
-                />
-            <CollectionView x:Name="ContestantCollection" ItemsSource="{Binding Contestants}">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Grid Padding="10">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <VerticalStackLayout>
-                                <Label 
-                                Text="Contestant"
-                                VerticalOptions="Center" 
-                                HorizontalOptions="Center" />
-
-                                <Label
-                                    Text="{Binding Name, FallbackValue='Name'}"
-                                    VerticalOptions="Center" 
-                                    HorizontalOptions="Center" />
-
-                                <Border
-                                    BackgroundColor="White"
-                                    Padding="10">
-                                    <Image 
-                                        Source="{Binding EntryCode, FallbackValue='No code'}"
-                                        HeightRequest="200"
-                                        WidthRequest="200"/>    
-                                </Border>
-
-                                <Label
-                                    Text="{Binding Id, FallbackValue='Id'}"
-                                    VerticalOptions="Center" 
-                                    HorizontalOptions="Center"  />
-                            </VerticalStackLayout>
-                        </Grid>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                x:Name="eventsBtn"
+                Text="Velg arrangement"
+                Clicked="eventsBtn_Clicked"/>
         </VerticalStackLayout>
     </ScrollView>
 

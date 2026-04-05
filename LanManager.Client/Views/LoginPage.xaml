@@ -7,11 +7,6 @@
         <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
-            <Image
-                Source="logo_lankultur.png"
-                HeightRequest="260"
-                Aspect="AspectFit"
-                SemanticProperties.Description="Logo" />
 
             <Label
                 Text="Logg inn"
